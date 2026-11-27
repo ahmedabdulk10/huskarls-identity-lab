@@ -1,0 +1,25 @@
+# Lab data never goes in Git
+*.iso
+*.bz2
+*.vhd
+*.vhdx
+*.avhdx
+
+# Secrets
+secrets/
+*.key
+*.pem
+*.pfx
+apikey*.txt
+*.cred.xml
+
+# OS and editor
+Thumbs.db
+.DS_Store
+.vscode/
+
+# Terraform (later phases)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
