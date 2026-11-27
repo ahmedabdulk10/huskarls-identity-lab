@@ -40,4 +40,22 @@
             @{ Name = 'CLI'; Switch = 'NH-CLI'; Type = 'Private';  Subnet = '10.10.30.0/24'; Prefix = 24; Gateway = '10.10.30.1'; Purpose = 'Tier 2: Windows 11 clients' }
         )
     }
+
+    Firewall = @{
+        VMName     = 'NH-FW01'
+        Hostname   = 'nh-fw01'
+        CpuInstall = 1      # 1 vCPU while installing (26.7 Hyper-V boot bug), raised to 2 after the update
+        Cpu        = 2
+        MemoryMB   = 4096
+        DiskGB     = 40
+        Url        = 'https://10.10.0.2'
+        ApiKeyFile = 'C:\Lab\secrets\opnsense-apikey.txt'
+        # Static MACs so each NIC is easy to spot in the OPNsense console. 4E48 is "NH" in hex.
+        Nics = @(
+            @{ Name = 'WAN'; Switch = 'NH-WAN'; Mac = '00155D4E4801'; OpnIf = 'wan';  Address = '10.10.0.2/24' }
+            @{ Name = 'T0';  Switch = 'NH-T0';  Mac = '00155D4E4810'; OpnIf = 'lan';  Address = '10.10.10.1/24' }
+            @{ Name = 'SRV'; Switch = 'NH-SRV'; Mac = '00155D4E4820'; OpnIf = 'opt1'; Address = '10.10.20.1/24' }
+            @{ Name = 'CLI'; Switch = 'NH-CLI'; Mac = '00155D4E4830'; OpnIf = 'opt2'; Address = '10.10.30.1/24' }
+        )
+    }
 }
