@@ -25,6 +25,19 @@
         Ubuntu     = 'Ubuntu2604.iso'
     }
 
+    # Golden disks built once by New-LabBaseImage.ps1, never booted, used read only as parents
+    BaseImages = @(
+        @{ Name = 'WS2025-Core';    Iso = 'Server2025'; Index = 3; SizeGB = 60; Type = 'Server' }
+        @{ Name = 'WS2025-Desktop'; Iso = 'Server2025'; Index = 4; SizeGB = 80; Type = 'Server' }
+        @{ Name = 'W11-Ent';        Iso = 'Win11';      Index = 1; SizeGB = 80; Type = 'Client' }
+    )
+
+    # Local admin for new VMs. The password is generated into the secrets folder, never stored here.
+    LocalAdmin = @{
+        ClientUser   = 'labadmin'
+        PasswordFile = 'C:\Lab\secrets\local-admin.txt'
+    }
+
     Domain = @{
         Fqdn      = 'ad.huskarls.football'
         NetBIOS   = 'HUSKARLS'
