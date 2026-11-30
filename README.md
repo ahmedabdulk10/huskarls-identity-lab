@@ -6,6 +6,8 @@ The football calendar drives the identity story: draft day brings joiners, trade
 
 ## Two ways to read this repo
 
+I'm aiming for two kinds of roles: identity engineering and Windows systems engineering, on the way to cloud security. They aren't separate skills. Identity runs on infrastructure: Conditional Access means little if the domain controllers behind it are exposed, and a firewall means little if every admin account can log in everywhere. So this is one lab told two ways. The identity view follows users, access and risk. The systems view follows the servers and network, and how they're built, patched, backed up and fixed.
+
 | You are hiring for | Start here |
 |---|---|
 | IAM or Identity Engineer | [Identity view](docs/README-identity.md) |
@@ -18,8 +20,8 @@ The football calendar drives the identity story: draft day brings joiners, trade
 | 0. Foundation | Hyper-V network, OPNsense firewall, three tier segmentation, golden images, VM provisioning | **Done** ([26 of 26 tests](docs/evidence/phase0-segmentation.md)) |
 | 1. On prem and hybrid | AD DS, DNS, DHCP, Group Policy, file server and storage, AD CS, backup and DR, WSUS, Entra Connect | Next |
 | 2. Access control and endpoints | Conditional Access, PIM, access packages, admin tiers, LAPS, Intune, Defender for Endpoint, ConfigMgr | Planned |
-| 3. Integration | SAML, OIDC, SCIM, Okta, AWS, AD FS, Linux domain join, Terraform | Planned |
-| 4. Defense | Sentinel detections, BloodHound attack paths found and fixed | Planned |
+| 3. Integration | SAML, OIDC, SCIM, Okta, AWS, Azure (Key Vault, managed identities, a Linux VM with Entra login), AD FS, Linux domain join, Terraform | Planned |
+| 4. Defense | Microsoft Sentinel in Azure with KQL detections and Logic Apps playbooks, BloodHound attack paths found and fixed | Planned |
 | 5. Capstone | Merging an acquired team's Okta and AWS identity | Planned |
 
 ## Architecture (Phase 0)
@@ -76,7 +78,7 @@ docs/        identity and systems views, runbooks, evidence, diagrams
 
 ## Platforms
 
-Windows Server 2025, Windows 11 Enterprise, Ubuntu Server 26.04 LTS, OPNsense 26.7, Hyper-V, Active Directory, Entra ID, Okta, AWS IAM Identity Center.
+Windows Server 2025, Windows 11 Enterprise, Ubuntu Server 26.04 LTS, OPNsense 26.7, Hyper-V, Active Directory, Entra ID, Microsoft Azure (Key Vault, Sentinel, Logic Apps), Okta, AWS IAM Identity Center.
 
 ## About
 
