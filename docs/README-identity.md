@@ -2,6 +2,8 @@
 
 Each section fills in as its phase ships. Built sections link to code and evidence.
 
+**Phase 0 recap:** the foundation is built: three tier segmentation behind OPNsense, firewall rules as code, a least privilege automation account, golden images and scripted VMs. All 26 segmentation tests pass. Full breakdown in the [main README](../README.md#whats-built-so-far).
+
 ## 1. Problem
 The NorthVillage Huskarls have seven populations with very different identity needs, and access changes on a football schedule, not an HR one.
 
@@ -52,13 +54,13 @@ Each user's population lives in `extensionAttribute1` and drives dynamic groups.
 *Phase 3.* Okta federated to Entra for one population, AWS IAM Identity Center federated from Entra with permission sets.
 
 ## 10. Workload identity
-*Phase 3.* Managed identities to Key Vault, GitHub Actions workload identity federation, secret rotation, a credential expiry report.
+*Phase 3.* Managed identities to Azure Key Vault, GitHub Actions workload identity federation, secret rotation, a credential expiry report.
 
 ## 11. Identity threat detection
-*Phase 4.* Sentinel KQL detections (password spray, impossible travel, illicit consent, PIM anomalies), playbooks, ATT&CK coverage, BloodHound attack paths fixed.
+*Phase 4.* Microsoft Sentinel KQL detections (password spray, impossible travel, illicit consent, PIM anomalies), Logic Apps playbooks, ATT&CK coverage, BloodHound attack paths fixed.
 
 ## 12. Automation
-*Started in Phase 0.* Everything is PowerShell driven by one config file. Graph and Terraform for Entra come in Phases 2 and 3.
+*Started in Phase 0.* Everything is PowerShell driven by one config file. Graph and Terraform for Entra and Azure come in Phases 2 and 3.
 
 ## 13. Capstone
 *Phase 5.* The ownership group buys a second team running on Okta and AWS, and the two identity systems get merged.

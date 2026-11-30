@@ -2,6 +2,8 @@
 
 Each section fills in as its phase ships. Built sections link to code and evidence.
 
+**Phase 0 recap:** the foundation is built: three tier segmentation behind OPNsense, firewall rules as code, a least privilege automation account, golden images and scripted VMs. All 26 segmentation tests pass. Full breakdown in the [main README](../README.md#whats-built-so-far).
+
 ## 1. Problem
 A greenfield environment for a pro football team whose headcount swings with the season: 90 players in camp, 53 after cuts, seasonal game day staff and outside partners. Everything must rebuild from code on one laptop.
 
@@ -10,7 +12,7 @@ A greenfield environment for a pro football team whose headcount swings with the
 
 | Item | Choice |
 |---|---|
-| Host | ThinkPad, 64 GB RAM, Hyper-V on Windows 11 Pro |
+| Host | Laptop, 64 GB RAM, Hyper-V on Windows 11 Pro |
 | VMs | Gen 2, Secure Boot, static memory, vTPM for clients |
 | Base images | Server 2025 Core, Server 2025 Desktop, Windows 11 Enterprise, applied with DISM and bcdboot, read only, never booted |
 | New VMs | Differencing disk on a base, answer file per VM, static IP over PowerShell Direct, a few minutes each |
@@ -47,7 +49,7 @@ Code: [New-LabNetwork.ps1](../scripts/phase0/New-LabNetwork.ps1), [firewall-poli
 *Started in Phase 0.* One config file ([lab.psd1](../config/lab.psd1)) feeds every script. Each script is idempotent, checks prerequisites with `#Requires`, and stops on the first error. Terraform and Ansible join in Phase 3, and one command rebuilds everything at the end.
 
 ## 9. Monitoring
-*Phases 1 and 4.* Windows event forwarding in Phase 1, Sentinel in Phase 4.
+*Phases 1 and 4.* Windows event forwarding in Phase 1, Microsoft Sentinel in Azure in Phase 4.
 
 ## 10. Operations: incidents with root cause and fix
 

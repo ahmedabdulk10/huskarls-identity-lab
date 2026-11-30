@@ -24,6 +24,32 @@ I'm aiming for two kinds of roles: identity engineering and Windows systems engi
 | 4. Defense | Microsoft Sentinel in Azure with KQL detections and Logic Apps playbooks, BloodHound attack paths found and fixed | Planned |
 | 5. Capstone | Merging an acquired team's Okta and AWS identity | Planned |
 
+## What's built so far
+
+### Prereqs: the groundwork
+
+| What | Why it matters |
+|---|---|
+| Virtualization host | One laptop runs the firewall, servers and clients side by side on Hyper-V |
+| Tooling | Git tracks every change, PowerShell 7 automates, VS Code to write it all, WSL with Ubuntu for Linux tooling later |
+| Verified ISOs | Every download was checked against the vendor's published SHA256 hash, so nothing corrupted or tampered with gets installed |
+| Secrets handling | Passwords and API keys live in a locked folder outside the repo, and a `.gitignore` blocks keys and disk images |
+| GitHub over SSH | SSH keys instead of passwords, and commits use a private noreply email |
+| A real domain | `huskarls.football` for Entra ID, with the AD forest on the subdomain `ad.huskarls.football` |
+
+### Phase 0: the foundation
+
+| What | How | Code |
+|---|---|---|
+| Network segmentation | OPNsense splits the lab into Tier 0 (domain controllers), Tier 1 (servers) and Tier 2 (clients). A compromised laptop can't reach a domain controller. | [New-LabNetwork.ps1](scripts/phase0/New-LabNetwork.ps1), [New-LabFirewallVM.ps1](scripts/phase0/New-LabFirewallVM.ps1) |
+| Default deny | Nothing crosses tiers unless a rule allows it: AD ports to Tier 0, file shares to FS01, web out, and everything else blocked and logged | [firewall-policy.psd1](config/firewall-policy.psd1) |
+| Firewall rules as code | 11 aliases and 14 rules in Git, pushed through the OPNsense API. Idempotent, previewed with WhatIf, and never touches the management interface. | [Set-LabFirewallPolicy.ps1](scripts/phase0/Set-LabFirewallPolicy.ps1) |
+| Least privilege automation | A dedicated service account with four privileges. Anything else returns 403. | [GUI bootstrap runbook](docs/runbooks/opnsense-gui-bootstrap.md) |
+| Config backup | The firewall config is pulled through the API into a locked folder, newest 30 kept | [Backup-LabFirewall.ps1](scripts/phase0/Backup-LabFirewall.ps1) |
+| Golden images | Server 2025 Core, Server 2025 Desktop and Windows 11 Enterprise, applied straight from the ISOs, read only, never booted | [New-LabBaseImage.ps1](scripts/phase0/New-LabBaseImage.ps1) |
+| VM provisioning | Differencing disk, answer file per VM, Secure Boot, vTPM for clients, static IP over PowerShell Direct. A new VM is ready in minutes. | [New-LabVM.ps1](scripts/phase0/New-LabVM.ps1), [templates](templates) |
+| Proof | 26 tests from inside each tier, every block paired with an allow control. **26 of 26 pass.** | [Test-LabPhase0.ps1](scripts/phase0/Test-LabPhase0.ps1), [results](docs/evidence/phase0-segmentation.md) |
+
 ## Architecture (Phase 0)
 
 ```mermaid
@@ -44,13 +70,6 @@ flowchart LR
 | T0 | anything | n/a |
 | SRV | DNS and ping to the firewall, AD ports to T0, MGMT01 manages clients (RDP, WinRM), web out | blocked and logged |
 | CLI | DNS and ping to the firewall, AD ports to T0, SMB to FS01, web out | blocked and logged |
-
-## What Phase 0 proves
-
-- **Segmentation that's tested, not assumed.** Three tiers behind OPNsense, default deny, and 26 traffic tests with a positive control for every block.
-- **Firewall rules as code.** A data file in Git, pushed through the OPNsense REST API by an idempotent script, previewed with WhatIf, and run by a least privilege service account.
-- **Repeatable builds.** Golden images applied straight from the ISO, an answer file per VM, Secure Boot and vTPM, configured over PowerShell Direct.
-- **Secrets stay out of Git.** Keys and passwords live in a locked folder outside the repo, and answer files are deleted after first boot.
 
 ## Rebuild Phase 0
 
